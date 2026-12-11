@@ -29,7 +29,6 @@ public class LoginServlet extends HttpServlet {
             conn = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/user", "root", "root");
 
             Statement stmt = null;
-            PreparedStatement prepStmt = null;            
             ResultSet rs = null;
 
             String username = request.getParameter("username");
@@ -41,16 +40,17 @@ public class LoginServlet extends HttpServlet {
 
             // SAFE
             String safeQuery = "select * from tbluser where username=? and password = ?";
-            prepStmt = conn.prepareStatement(safeQuery);
-            prepStmt.setString(1,username);
-            prepStmt.setString(2,password);
-            rs = prepStmt.executeQuery();
+            try (PreparedStatement prepStmt = conn.prepareStatement(safeQuery)) {
+                prepStmt.setString(1,username);
+                prepStmt.setString(2,password);
+                rs = prepStmt.executeQuery();
 
 
 
-            if (rs.next()) {
-                // Login Successful if match is found
-                success = true;
+                    if (rs.next()) {
+                    // Login Successful if match is found
+                    success = true;
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
