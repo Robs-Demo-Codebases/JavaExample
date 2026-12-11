@@ -1,4 +1,4 @@
-package com.blackduck.example.example;
+package com.blackduck.robapp;
 
 import java.io.IOException;
 import java.sql.Connection;
